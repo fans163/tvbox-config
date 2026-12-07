@@ -61,7 +61,12 @@ jobs:
             exit 0
           fi
           rm -rf /tmp/publish && mkdir -p /tmp/publish
-          cp sources/qist-jsm.json /tmp/publish/tvbox.json
+          # 8 条聚合菜单：电视填 tvbox.json 即可分条选择
+          cp tvbox.json /tmp/publish/tvbox.json
+          # 8 个完整配置：菜单里每条 url 指向本仓 sources/ 下对应文件
+          cp -r sources /tmp/publish/sources
+          # 保留原来那条单配置作为兜底
+          cp sources/qist-jsm.json /tmp/publish/single.json
           cd /tmp/publish
           git init -q
           git config user.name "github-actions[bot]"
@@ -73,4 +78,5 @@ jobs:
       - name: 刷新 CDN 缓存
         run: |
           curl -s -m 30 "https://purge.jsdelivr.net/gh/fans163/6@main/tvbox.json" || true
+          curl -s -m 30 "https://purge.jsdelivr.net/gh/fans163/6@main/single.json" || true
           echo
